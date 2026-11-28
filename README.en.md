@@ -18,7 +18,7 @@ The captions work like the captions on YouTube or Google Meet. Each person click
 
 Click the picture below to watch the full demo video on YouTube (about 1.5 minutes, with sound). A note at the top of the video tells you which feature you are looking at, in Chinese and in English.
 
-[![Let's Meet demo video](docs/images/video-cover.png)](https://www.youtube.com/@drclhuang)
+[![Let's Meet demo video](docs/images/video-cover.png)](https://youtu.be/hmqudMFKDrw)
 
 ## Main features
 

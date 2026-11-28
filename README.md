@@ -16,7 +16,7 @@ Let's Meet 是一個多人視訊會議系統，會為每一句話加上即時字
 
 點下面的圖片，會到 YouTube 觀看完整的示範影片（約 1 分半鐘，有聲音）。影片上方的步驟說明會標出目前在展示哪個功能。
 
-[![Let's Meet 示範影片](docs/images/video-cover.png)](https://www.youtube.com/@drclhuang)
+[![Let's Meet 示範影片](docs/images/video-cover.png)](https://youtu.be/hmqudMFKDrw)
 
 ## 主要功能
 
