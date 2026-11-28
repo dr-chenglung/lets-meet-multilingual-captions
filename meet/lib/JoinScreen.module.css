@@ -1,0 +1,107 @@
+.screen {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 100%;
+}
+
+.topBar {
+  padding: 1rem 2rem;
+}
+
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 3rem;
+  width: 100%;
+  max-width: 1100px;
+  margin: auto;
+  padding: 2rem;
+}
+
+/* Preview (LiveKit PreJoin) on the left, info on the right. */
+.preview {
+  order: -1;
+}
+
+.preview :global(.lk-prejoin) {
+  width: 100%;
+  padding: 0;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.title {
+  margin: 0;
+  font-size: 1.9rem;
+  font-weight: 600;
+}
+
+.subtitle {
+  margin: -1.25rem 0 0;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.label {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.codeRow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.code {
+  font-size: 1.35rem;
+  letter-spacing: 0.04em;
+}
+
+.copy {
+  --lk-control-bg: #1f6feb;
+  --lk-control-hover-bg: #388bfd;
+  background-color: var(--lk-control-bg);
+}
+
+.select {
+  color: inherit;
+  font-size: 1rem;
+}
+
+.hint {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.back {
+  color: rgba(255, 255, 255, 0.6);
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+@media (max-width: 860px) {
+  .topBar {
+    padding: 0.75rem 1rem;
+  }
+  .page {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    padding: 1rem;
+  }
+  .preview {
+    order: 0;
+  }
+}

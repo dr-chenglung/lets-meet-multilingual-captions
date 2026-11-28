@@ -1,0 +1,185 @@
+.topBar {
+  display: flex;
+  align-items: center;
+  padding: 1rem 2rem;
+}
+
+.main {
+  /* Children use margin: auto, so tall content on phones can still scroll to the top. */
+  display: flex;
+  flex-grow: 1;
+  overflow: auto;
+  padding: 1rem 2rem 2rem;
+}
+
+/* ---- Home: intro on the left, preview on the right ---- */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: 4rem;
+  width: 100%;
+  max-width: 1180px;
+  margin: auto;
+}
+
+.title {
+  margin: 0 0 1.25rem;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.lead {
+  margin: 0;
+  font-size: 1.15rem;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.leadEn {
+  margin: 0.4rem 0 0;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 2.25rem;
+}
+
+.primary {
+  --lk-control-bg: #1f6feb;
+  --lk-control-hover-bg: #388bfd;
+  background-color: var(--lk-control-bg);
+  font-weight: 600;
+  padding-inline: 1.25rem;
+}
+
+.primary small {
+  font-weight: 400;
+  opacity: 0.8;
+}
+
+.joinForm {
+  display: flex;
+  gap: 0.5rem;
+  flex: 1 1 260px;
+}
+
+.codeInput {
+  flex: 1;
+  min-width: 0;
+  font-size: 1rem;
+  color: inherit;
+}
+
+.codeInput:focus {
+  outline: 2px solid #1f6feb;
+  outline-offset: -1px;
+}
+
+.joinButton:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.error {
+  margin: 0.75rem 0 0;
+  color: #ff8a80;
+}
+
+.note {
+  margin: 1.75rem 0 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.95rem;
+}
+
+.preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.45);
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.features li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.features strong {
+  color: #9fc5ff;
+  font-size: 0.95rem;
+}
+
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+  .features {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---- Advanced connection (developers) ---- */
+.custom {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  width: 100%;
+  max-width: 520px;
+  margin: auto;
+}
+
+.custom h1 {
+  margin: 0;
+  font-size: 1.6rem;
+}
+
+.custom p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.7);
+  line-height: 1.6;
+}
+
+.custom textarea,
+.custom input {
+  color: inherit;
+  font-size: inherit;
+}
+
+.back {
+  color: rgba(255, 255, 255, 0.6);
+  text-decoration: none;
+}
+
+.footer {
+  padding: 1rem 2rem;
+  text-align: center;
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.footer a {
+  color: rgba(255, 255, 255, 0.65);
+}

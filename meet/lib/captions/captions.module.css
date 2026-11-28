@@ -1,0 +1,219 @@
+/* ===== Text sizes (S / M / L / XL) ===== */
+.sizeS { --cap-font: 14px; }
+.sizeM { --cap-font: 18px; }
+.sizeL { --cap-font: 24px; }
+.sizeXL { --cap-font: 32px; }
+
+/* ===== One spoken sentence ===== */
+.group {
+  animation: fadeIn 0.25s ease-out;
+}
+.group + .group {
+  margin-top: 0.6em;
+}
+.speaker {
+  font-size: 0.75em;
+  font-weight: 600;
+  color: #7fb8ff;
+  margin-bottom: 0.1em;
+}
+.original {
+  color: #ffffff;
+  line-height: 1.4;
+}
+.translation {
+  color: #c4cfdc;
+  font-size: 0.9em;
+  line-height: 1.4;
+  margin-top: 0.15em;
+}
+.tag {
+  display: inline-block;
+  min-width: 1.9em;
+  margin-right: 0.45em;
+  padding: 0 0.3em;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.18);
+  font-size: 0.72em;
+  text-align: center;
+  vertical-align: 0.12em;
+}
+
+/* ===== Over the bottom of the video ===== */
+.overlay {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--lk-control-bar-height, 69px) + 14px);
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: min(86%, 60em);
+  padding: 0.55em 0.9em;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.72);
+  font-size: var(--cap-font);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+  z-index: 20;
+  pointer-events: none;
+}
+
+/* ===== Side panel ===== */
+.sidebar {
+  flex: 0 0 auto;
+  width: clamp(260px, 28vw, 380px);
+  display: flex;
+  flex-direction: column;
+  background: var(--lk-bg2, #1e1e1e);
+  border-left: 1px solid var(--lk-border-color, #333);
+  font-size: calc(var(--cap-font) * 0.85);
+}
+.sidebarTitle {
+  flex: 0 0 auto;
+  padding: 0.9rem 1rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border-bottom: 1px solid var(--lk-border-color, #333);
+}
+.sidebarList {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 0.9rem 1rem calc(var(--lk-control-bar-height, 69px) + 0.5rem);
+}
+.sidebarList .group + .group {
+  margin-top: 0.9em;
+  padding-top: 0.9em;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+.empty {
+  color: #9aa4b1;
+  font-size: 0.9rem;
+}
+
+/* ===== High contrast ===== */
+.contrast.overlay,
+.contrast.sidebar {
+  background: #000;
+}
+.contrast .original {
+  font-weight: 700;
+}
+.contrast .translation {
+  color: #f0f0f0;
+  font-weight: 600;
+}
+.contrast .speaker {
+  color: #9fd0ff;
+}
+
+/* ===== CC button and menu ===== */
+.ccGroup {
+  position: relative;
+}
+.warnDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #f5a623;
+  margin-left: 2px;
+}
+.menu {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 290px;
+  max-height: 70vh;
+  overflow-y: auto;
+  padding: 0.9rem 1rem;
+  border-radius: 12px;
+  background: #23262b;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  font-size: 0.875rem;
+  text-align: left;
+  z-index: 50;
+}
+.menuLabel {
+  margin: 0.85rem 0 0.35rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #9aa4b1;
+  letter-spacing: 0.02em;
+}
+.optionList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+.option {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.2rem 0;
+  cursor: pointer;
+}
+.segment {
+  display: flex;
+  gap: 4px;
+}
+.segment button {
+  flex: 1;
+  padding: 0.35rem 0;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.segment button[aria-pressed='true'] {
+  background: var(--lk-accent-bg, #1f8cf9);
+  border-color: transparent;
+}
+.statusOk,
+.statusWarn {
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.statusOk {
+  color: #5fd38d;
+}
+.statusWarn {
+  color: #f5a623;
+}
+.hint {
+  margin-top: 0.3rem;
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: #9aa4b1;
+}
+.shortcuts {
+  margin-top: 0.85rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.75rem;
+  color: #9aa4b1;
+}
+
+/* ===== Phones: only the latest sentence, a bit smaller ===== */
+@media (max-width: 700px) {
+  .overlay {
+    max-width: 94%;
+    font-size: calc(var(--cap-font) * 0.85);
+  }
+  .overlay .group:not(:last-child) {
+    display: none;
+  }
+  .sidebar {
+    display: none;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

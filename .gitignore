@@ -1,0 +1,23 @@
+# Secrets: copy the .env.example files and fill in your own keys
+.env
+.env.local
+.env.*.local
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Node / Next.js
+node_modules/
+.next/
+*.tsbuildinfo
+
+# Files made by start.ps1 / stop.ps1
+.run-pids*.txt
+
+# The demo video is on YouTube (link in the README)
+docs/videos/
+
+# Stray Git LFS hook copies, not part of the project
+meet/dev/
