@@ -120,6 +120,7 @@ Every sentence goes through these four steps:
 | A [LiveKit Cloud](https://cloud.livekit.io) account | The free plan is enough. After you create a project, you get `LIVEKIT_URL`, `LIVEKIT_API_KEY` and `LIVEKIT_API_SECRET` |
 | A key for a speech recognition and translation service | You need at least one, for example [Groq](https://console.groq.com) (has a free plan) or [Gemini](https://aistudio.google.com). You can also use your own servers |
 | Python 3.11 and [uv](https://docs.astral.sh/uv/) | To run the caption agent |
+| [cloudflared](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/downloads/) (optional) | Lets people on other computers join through a public address. On Windows, install it with `winget install Cloudflare.cloudflared`. No account is needed |
 | Node.js 18 or newer and [pnpm](https://pnpm.io) | To run the meeting web app |
 
 ### Steps
@@ -157,11 +158,19 @@ Open `meet/.env.local` and fill in the same three LiveKit settings as in `agent/
 On Windows, run these in the top folder of the project:
 
 ```powershell
-.\start.ps1    # starts the caption agent and the web app, then opens the browser
-.\stop.ps1     # stops both and closes their windows
+.\start.ps1           # starts the caption agent, the web app and a public address, then opens the browser
+.\start.ps1 -Local    # use it on this computer only, with no public address
+.\stop.ps1            # stops everything and closes the windows
 ```
 
 You can also double-click `start.bat` and `stop.bat`. Before it starts, `start.ps1` checks that it can reach the services you chose.
+
+**Public address**: if cloudflared is installed, `start.ps1` uses a Cloudflare quick tunnel to get an address like `https://xxxx.trycloudflare.com`. It shows the address in the window, copies it to the clipboard, and opens the browser with it. Because of this, the invite link in the meeting is the public address, and people on other computers can join with it.
+
+- HTTPS is required. Browsers allow the microphone and camera only on `https://` addresses or on `localhost`. People who open `http://IP:3000` cannot speak.
+- The address is different every time you start, so send the new link each time.
+- A new address can take 10 to 20 seconds before it works.
+- Anyone with the address can join the meeting and use your LiveKit and speech service quota. Run `stop.ps1` when you finish.
 
 On other systems, open two terminals and run:
 
@@ -170,7 +179,9 @@ cd agent && .venv/bin/python agent.py dev     # caption agent
 cd meet && pnpm dev                           # meeting web app
 ```
 
-Then open <http://localhost:3000> in your browser, click 建立新會議 (New meeting), and send the meeting link to other people.
+Then open <http://localhost:3000> in your browser, click 建立新會議 (New meeting), and send the meeting link to other people. To let other computers join, also run `cloudflared tunnel --url http://localhost:3000` to get a public address, and open the meeting with that address.
+
+> Use only English letters, numbers and symbols in the path of the project folder. On Windows, `pnpm install` can stop without an error message when the path has Chinese characters.
 
 ## Settings (`agent/.env`)
 

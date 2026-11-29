@@ -119,6 +119,7 @@ flowchart LR
 | 語音辨識和翻譯服務的金鑰 | 至少要有一個，例如 [Groq](https://console.groq.com)（有免費方案）或 [Gemini](https://aistudio.google.com)。也可以用自己架設的服務 |
 | Python 3.11 和 [uv](https://docs.astral.sh/uv/) | 執行字幕代理 |
 | Node.js 18 以上和 [pnpm](https://pnpm.io) | 執行會議網頁 |
+| [cloudflared](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/downloads/)（選用） | 讓別台電腦透過公開網址加入會議。Windows 用 `winget install Cloudflare.cloudflared` 安裝，不需要註冊帳號 |
 
 ### 步驟
 
@@ -155,11 +156,19 @@ cp .env.example .env.local      # Windows 用 copy .env.example .env.local
 Windows 可以在專案最上層執行：
 
 ```powershell
-.\start.ps1    # 同時啟動字幕代理和會議網頁，網頁好了會自動打開瀏覽器
-.\stop.ps1     # 同時停止兩者，並關掉兩個視窗
+.\start.ps1           # 啟動字幕代理、會議網頁和公開網址，好了會自動打開瀏覽器
+.\start.ps1 -Local    # 只在這台電腦使用，不開公開網址
+.\stop.ps1            # 全部停止，並關掉所有視窗
 ```
 
 也可以直接雙擊 `start.bat`、`stop.bat`。`start.ps1` 啟動前會先檢查你選的語音辨識和翻譯服務連不連得上。
+
+**公開網址**：如果有安裝 cloudflared，`start.ps1` 會用 Cloudflare 的臨時通道產生一個 `https://xxxx.trycloudflare.com` 網址，顯示在視窗裡並複製到剪貼簿，再用這個網址打開瀏覽器。這樣會議裡的邀請連結就是公開網址，別台電腦點了就能加入。
+
+- 一定要用 HTTPS：瀏覽器只允許 `https://` 網址或 `localhost` 使用麥克風和攝影機，用 `http://IP:3000` 連進來的人沒辦法說話。
+- 網址每次啟動都不一樣，要重新傳連結。
+- 網址剛產生時，可能要等十幾秒才連得上。
+- 拿到網址的人都能進會議，並使用你的 LiveKit 和語音服務額度，用完請執行 `stop.ps1`。
 
 其他作業系統請開兩個終端機，分別執行：
 
@@ -168,7 +177,9 @@ cd agent && .venv/bin/python agent.py dev     # 字幕代理
 cd meet && pnpm dev                           # 會議網頁
 ```
 
-最後用瀏覽器打開 <http://localhost:3000>，按「建立新會議」，再把會議連結傳給其他人。
+最後用瀏覽器打開 <http://localhost:3000>，按「建立新會議」，再把會議連結傳給其他人。要讓別台電腦加入，可以另外執行 `cloudflared tunnel --url http://localhost:3000` 取得公開網址，再用那個網址打開會議。
+
+> 專案資料夾的路徑請只用英文、數字和符號。路徑裡有中文字時，`pnpm install` 在 Windows 上可能會直接中止、不顯示錯誤訊息。
 
 ## 設定（`agent/.env`）
 

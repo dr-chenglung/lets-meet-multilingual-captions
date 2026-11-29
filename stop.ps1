@@ -1,4 +1,5 @@
-# Stop the frontend and agent started by start.ps1, and close their windows.
+# Stop the frontend, agent and public tunnel started by start.ps1,
+# and close their windows.
 # taskkill /T ends each window together with everything it started
 # (python, node), so no program is left running in the background.
 
